@@ -6,3 +6,4 @@ This repository belongs to Sybel Yadeen Aquilla, Web Development Intern, and con
 - Day 2 — [Ruby task list](Training%20Outputs/Day%202/task_list.rb)
 - Day 3 — [Ruby Enumerable task report](Training%20Outputs/Day%203/task_report.rb)
 - Day 4 — [Ruby Tic-Tac-Toe](Training%20Outputs/Day%204/tic_tac_toe.rb)
+- Day 5 — [Study plan script](Training%20Outputs/Day%205/study_plan.rb) and [RSpec suite](Training%20Outputs/Day%205/spec/board_spec.rb)
