@@ -14,4 +14,5 @@
       <%= button_to "Delete event", @event, method: :delete, class: "cursor-pointer text-red-700 hover:underline" %>
     </div>
   </div>
+  <%= render "agenda", agenda_items: @event.agenda_items %>
 </div>
