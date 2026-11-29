@@ -2,6 +2,9 @@ require "test_helper"
 
 class EventsControllerTest < ActionDispatch::IntegrationTest
   setup do
+    password = "test-password-123"
+    user = User.create!(email_address: "events@example.com", password: password)
+    post session_path, params: { email_address: user.email_address, password: password }
     @event = Event.create!(title: "Student club meetup", location: "Library", starts_at: Time.current)
   end
 

@@ -1,0 +1,18 @@
+<% content_for :title, "Sign in | Event Manager" %>
+<div class="mx-auto max-w-md">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">Sign in</h1>
+
+  <%= form_with url: session_path, class: "space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm" do |form| %>
+    <% field_class = "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-2 focus:outline-indigo-600" %>
+    <div>
+      <%= form.label :email_address, class: "block text-sm font-medium" %>
+      <%= form.email_field :email_address, required: true, autocomplete: "username", class: field_class %>
+    </div>
+    <div>
+      <%= form.label :password, class: "block text-sm font-medium" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", class: field_class %>
+    </div>
+
+    <%= form.submit "Sign in", class: "cursor-pointer rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800" %>
+  <% end %>
+</div>
