@@ -1,22 +1,18 @@
-<div id="<%= dom_id event %>">
-  <div>
-    <strong>Title:</strong>
-    <%= event.title %>
-  </div>
+<div id="<%= dom_id event %>" class="space-y-2 wrap-break-word">
+  <h2 class="text-xl font-semibold"><%= event.title.presence || "Untitled event" %></h2>
 
-  <div>
-    <strong>Location:</strong>
-    <%= event.location %>
-  </div>
+  <dl class="space-y-1 text-sm text-slate-600">
+    <div>
+      <dt class="inline font-medium text-slate-800">Location</dt>
+      <dd class="inline"><%= event.location.presence || "To be announced" %></dd>
+    </div>
+    <div>
+      <dt class="inline font-medium text-slate-800">Starts</dt>
+      <dd class="inline"><%= event.starts_at&.strftime("%b %-d, %Y at %-I:%M %p") || "To be announced" %></dd>
+    </div>
+  </dl>
 
-  <div>
-    <strong>Starts at:</strong>
-    <%= event.starts_at %>
-  </div>
-
-  <div>
-    <strong>Description:</strong>
-    <%= event.description %>
-  </div>
-
+  <% if event.description.present? %>
+    <p class="whitespace-pre-wrap text-sm text-slate-700"><%= event.description %></p>
+  <% end %>
 </div>

@@ -1,12 +1,16 @@
 # Event Manager
 
-Day 6 Rails and PostgreSQL exercise. Create, view, edit, and delete events.
+Create, view, edit, and delete events in this Rails training app.
+
+- Day 6 added PostgreSQL-backed event CRUD.
+- Day 7 added Tailwind styling and sorted events by start time.
 
 With PostgreSQL running, open this directory in your Rails environment and run:
 
 ```sh
 bundle install
 bin/rails db:prepare
+bin/rails tailwindcss:build
 bin/rails server
 ```
 

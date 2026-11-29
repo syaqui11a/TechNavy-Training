@@ -1,11 +1,6 @@
-<% content_for :title, "New event" %>
+<% content_for :title, "New event | Event Manager" %>
 
-<h1>New event</h1>
-
-<%= render "form", event: @event %>
-
-<br>
-
-<div>
-  <%= link_to "Back to events", events_path %>
+<div class="mx-auto max-w-2xl">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">New event</h1>
+  <%= render "form", event: @event %>
 </div>
