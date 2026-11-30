@@ -53,6 +53,51 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to event_url(@event)
   end
 
+  test "creates an event and agenda together and strips the event title" do
+    assert_difference({ "Event.count" => 1, "AgendaItem.count" => 1 }) do
+      post events_url, params: { event: {
+        title: "  Campus book swap  ",
+        agenda_items_attributes: {
+          "0" => { title: "Doors open", starts_at: "2026-12-01T09:00" },
+          "1" => { title: "", starts_at: "" }
+        }
+      } }
+    end
+    event = Event.find_by!(title: "Campus book swap")
+    assert_redirected_to event_url(event)
+    follow_redirect!
+    assert_select "ol li", text: /Doors open/
+  end
+
+  test "rejects incomplete agenda items and preserves input" do
+    assert_no_difference([ "Event.count", "AgendaItem.count" ]) do
+      post events_url, params: { event: {
+        title: "Campus book swap",
+        agenda_items_attributes: { "0" => { title: "Doors open", starts_at: "" } }
+      } }
+    end
+    assert_response :unprocessable_content
+    assert_select "[role=alert]", text: /start.*blank/i
+    assert_select 'input[value="Doors open"]'
+  end
+
+  test "edits and removes existing agenda items with the event" do
+    item = @event.agenda_items.create!(title: "Check-in", starts_at: Time.current)
+    other = @event.agenda_items.create!(title: "Welcome", starts_at: Time.current)
+
+    assert_difference("AgendaItem.count", -1) do
+      patch event_url(@event), params: { event: {
+        agenda_items_attributes: {
+          "0" => { id: item.id, title: "Registration" },
+          "1" => { id: other.id, _destroy: "1" }
+        }
+      } }
+    end
+    assert_redirected_to event_url(@event)
+    assert_equal "Registration", item.reload.title
+    assert_not AgendaItem.exists?(other.id)
+  end
+
   test "should destroy event" do
     assert_difference("Event.count", -1) do
       delete event_url(@event)

@@ -1,0 +1,17 @@
+<div class="space-y-3 rounded-lg border border-slate-200 p-4">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= item.label :title, "Item title", class: label_class %>
+      <%= item.text_field :title, class: field_class %>
+    </div>
+    <div>
+      <%= item.label :starts_at, "Item start time", class: label_class %>
+      <%= item.datetime_field :starts_at, class: field_class %>
+    </div>
+  </div>
+
+  <%= item.label :_destroy, class: "flex items-center gap-2 text-sm text-slate-700" do %>
+    <%= item.check_box :_destroy, checked: item.object.marked_for_destruction? %>
+    Remove this item
+  <% end %>
+</div>

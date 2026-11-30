@@ -35,6 +35,26 @@
     <%= form.textarea :description, rows: 4, class: field_class %>
   </div>
 
+  <fieldset data-controller="agenda-form" class="space-y-3">
+    <legend class="text-lg font-semibold">Agenda</legend>
+
+    <div data-agenda-form-target="items" class="space-y-3">
+      <%= form.fields_for :agenda_items do |item| %>
+        <%= render "agenda_fields", item: item, field_class: field_class, label_class: label_class %>
+      <% end %>
+    </div>
+
+    <template data-agenda-form-target="template">
+      <%= form.fields_for :agenda_items, AgendaItem.new, child_index: "NEW_ITEM" do |item| %>
+        <%= render "agenda_fields", item: item, field_class: field_class, label_class: label_class %>
+      <% end %>
+    </template>
+
+    <button type="button" data-action="agenda-form#add" class="cursor-pointer text-sm font-semibold text-indigo-700 hover:underline">
+      Add agenda item
+    </button>
+  </fieldset>
+
   <div class="flex flex-wrap items-center gap-4">
     <%= form.submit class: "cursor-pointer rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800" %>
     <%= link_to "Cancel", event.persisted? ? event : events_path, class: "text-sm font-medium text-slate-700 hover:underline" %>
