@@ -29,3 +29,15 @@
 
 en:
   hello: "Hello world"
+  forms:
+    required_fields: "Please fill in all required fields."
+  activerecord:
+    attributes:
+      event:
+        starts_at: "Start date and time"
+        ends_at: "End date and time"
+      event/agenda_items:
+        title: "Agenda item title"
+        starts_at: "Agenda item start time"
+      agenda_item:
+        starts_at: "Item start time"

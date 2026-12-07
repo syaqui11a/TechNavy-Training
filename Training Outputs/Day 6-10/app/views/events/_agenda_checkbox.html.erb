@@ -1,0 +1,5 @@
+<%= form_with model: [item.event, item], data: { controller: "agenda-completion" }, class: "flex shrink-0 items-center gap-2" do |form| %>
+  <%= hidden_field_tag :from_dashboard, "1", id: nil if local_assigns.fetch(:dashboard, false) %>
+  <%= form.check_box :completed, id: dom_id(item, :completed), class: "size-4 cursor-pointer accent-midnight-700", data: { action: "change->agenda-completion#save" }, aria: { label: "Mark #{item.title} #{item.completed? ? 'incomplete' : 'complete'}" } %>
+  <noscript><%= form.submit "Save", class: "text-sm text-midnight-700" %></noscript>
+<% end %>

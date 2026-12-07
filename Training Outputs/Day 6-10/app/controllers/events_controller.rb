@@ -4,6 +4,7 @@ class EventsController < ApplicationController
   # GET /events or /events.json
   def index
     @events = Event.order(:starts_at, :id)
+    @agenda_items = AgendaItem.includes(:event).order(:starts_at, :id) if request.format.html?
   end
 
   # GET /events/1 or /events/1.json
@@ -17,6 +18,7 @@ class EventsController < ApplicationController
 
   # GET /events/1/edit
   def edit
+    render :show, locals: { editing: true }
   end
 
   # POST /events or /events.json
@@ -25,7 +27,7 @@ class EventsController < ApplicationController
 
     respond_to do |format|
       if @event.save
-        format.html { redirect_to @event, notice: "Event was successfully created." }
+        format.html { redirect_to events_path, notice: "Event was successfully created.", status: :see_other }
         format.json { render :show, status: :created, location: @event }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -41,7 +43,7 @@ class EventsController < ApplicationController
         format.html { redirect_to @event, notice: "Event was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @event }
       else
-        format.html { render :edit, status: :unprocessable_content }
+        format.html { render :show, locals: { editing: true }, status: :unprocessable_content }
         format.json { render json: @event.errors, status: :unprocessable_content }
       end
     end
@@ -66,7 +68,7 @@ class EventsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def event_params
       params.expect(event: [
-        :title, :location, :starts_at, :description,
+        :title, :location, :starts_at, :ends_at, :description,
         agenda_items_attributes: [ [ :id, :title, :starts_at, :_destroy ] ]
       ])
     end

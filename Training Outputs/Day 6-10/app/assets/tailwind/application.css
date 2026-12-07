@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+@theme {
+  --color-midnight-50: #f0f4f8;
+  --color-midnight-600: #3b526e;
+  --color-midnight-700: #253b55;
+  --color-midnight-800: #172a42;
+}

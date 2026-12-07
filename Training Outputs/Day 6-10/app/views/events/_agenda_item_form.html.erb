@@ -1,0 +1,16 @@
+<% label_class = "block text-sm font-medium text-slate-700" %>
+<% message = form_error_message(item.errors) %>
+
+<%= form_with model: [event, item], html: { novalidate: true, aria: { describedby: ("agenda-form-error" if message) } }, class: "space-y-3" do |form| %>
+  <h3 class="text-sm font-semibold"><%= item.persisted? ? "Edit agenda item" : "Add agenda item" %></h3>
+
+  <%= render "events/agenda_fields", item: form, label_class: label_class, standalone: true %>
+
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <%= render "layouts/form_message", message: message, message_id: "agenda-form-error" %>
+    <div class="ml-auto flex shrink-0 items-center gap-2 text-sm font-semibold">
+      <%= link_to "Cancel", event_path(event), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-700 hover:bg-slate-50" %>
+      <%= form.submit (item.persisted? ? "Save Changes" : "Add agenda item"), class: "cursor-pointer rounded-lg border border-midnight-700 bg-midnight-700 px-3 py-2 text-white hover:bg-midnight-800" %>
+    </div>
+  </div>
+<% end %>

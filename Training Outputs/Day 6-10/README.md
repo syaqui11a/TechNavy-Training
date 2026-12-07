@@ -30,8 +30,8 @@ Run the tests with `bin/rails test`.
 ## Demo
 
 1. Sign in and choose **New event**.
-2. Enter an event title, select **Add agenda item**, and enter an item title and start time. Save and check the event detail page.
-3. Edit the event to update an agenda item or mark it for removal. To see validation feedback, submit a new agenda item with a title and no start time.
+2. Enter an event title and a future start and end time. Select **Add agenda item**, and enter an item title and start time. Save and check the Events and Agenda sections. Choose **View event** to open its detail page.
+3. Choose **Edit event** to open the form in the event card. To see validation feedback, try saving with an end time before the start time. Check off completed agenda items, use the icons on each card to edit or delete it, or select the plus button beside the Agenda heading to add an item.
 4. Delete the event and sign out. Opening the event list again should redirect to sign-in.
 
 ## Production setup

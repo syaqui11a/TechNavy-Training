@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_180953) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,6 +20,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_180953) do
     t.datetime "starts_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "completed", default: false, null: false
     t.index ["event_id"], name: "index_agenda_items_on_event_id"
   end
 
@@ -30,6 +31,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_180953) do
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "ends_at"
   end
 
   create_table "sessions", force: :cascade do |t|

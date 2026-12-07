@@ -1,18 +1,25 @@
 <% content_for :title, "Sign in | Event Manager" %>
+<% content_for :head do %>
+  <meta name="turbo-visit-control" content="reload">
+<% end %>
 <div class="mx-auto max-w-md">
   <h1 class="mb-6 text-3xl font-bold tracking-tight">Sign in</h1>
 
-  <%= form_with url: session_path, class: "space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm" do |form| %>
-    <% field_class = "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-2 focus:outline-indigo-600" %>
+  <% errors = @sign_in_errors || {} %>
+  <% message = errors.values.first || flash[:sign_in_error] %>
+  <%= form_with url: session_path, html: { novalidate: true, aria: { describedby: ("sign-in-error" if message) } }, class: "space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm" do |form| %>
     <div>
       <%= form.label :email_address, class: "block text-sm font-medium" %>
-      <%= form.email_field :email_address, required: true, autocomplete: "username", class: field_class %>
+      <%= form.email_field :email_address, value: @email_address, required: true, autocomplete: "username", **form_input_options(invalid: errors.key?(:email_address)) %>
     </div>
     <div>
       <%= form.label :password, class: "block text-sm font-medium" %>
-      <%= form.password_field :password, required: true, autocomplete: "current-password", class: field_class %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", **form_input_options(invalid: errors.key?(:password)) %>
     </div>
 
-    <%= form.submit "Sign in", class: "cursor-pointer rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800" %>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <%= render "layouts/form_message", message: message, message_id: "sign-in-error" %>
+      <%= form.submit "Sign in", class: "ml-auto shrink-0 cursor-pointer rounded-lg border border-midnight-700 bg-midnight-700 px-3 py-2 text-sm font-semibold text-white hover:bg-midnight-800" %>
+    </div>
   <% end %>
 </div>

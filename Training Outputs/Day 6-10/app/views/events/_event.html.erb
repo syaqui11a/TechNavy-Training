@@ -10,9 +10,14 @@
       <dt class="inline font-medium text-slate-800">Starts</dt>
       <dd class="inline"><%= event.starts_at&.strftime("%b %-d, %Y at %-I:%M %p") || "To be announced" %></dd>
     </div>
+    <div>
+      <dt class="inline font-medium text-slate-800">Ends</dt>
+      <dd class="inline"><%= event.ends_at&.strftime("%b %-d, %Y at %-I:%M %p") || "To be announced" %></dd>
+    </div>
   </dl>
 
   <% if event.description.present? %>
-    <p class="whitespace-pre-wrap text-sm text-slate-700"><%= event.description %></p>
+    <% preview = local_assigns.fetch(:preview, false) %>
+    <p class="text-sm text-slate-700 <%= preview ? "line-clamp-3" : "whitespace-pre-wrap" %>"><%= preview ? truncate(event.description.squish, length: 120, separator: " ", omission: "…") : event.description %></p>
   <% end %>
 </div>

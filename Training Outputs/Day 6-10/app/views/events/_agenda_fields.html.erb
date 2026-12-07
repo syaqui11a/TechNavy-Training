@@ -1,17 +1,20 @@
-<div class="space-y-3 rounded-lg border border-slate-200 p-4">
-  <div class="grid gap-4 sm:grid-cols-2">
+<% standalone = local_assigns.fetch(:standalone, false) %>
+<div class="<%= "space-y-3 rounded-lg border border-slate-200 p-4" unless standalone %>">
+  <div class="grid gap-3 sm:grid-cols-2">
     <div>
       <%= item.label :title, "Item title", class: label_class %>
-      <%= item.text_field :title, class: field_class %>
+      <%= item.text_field :title, required: standalone, **form_input_options(compact: standalone, invalid: item.object.errors.include?(:title)) %>
     </div>
     <div>
-      <%= item.label :starts_at, "Item start time", class: label_class %>
-      <%= item.datetime_field :starts_at, class: field_class %>
+      <%= item.label :starts_at, standalone ? "Item start time (#{Time.zone.name})" : "Item start time", class: label_class %>
+      <%= item.datetime_field :starts_at, required: standalone, step: "any", **form_input_options(compact: standalone, invalid: item.object.errors.include?(:starts_at)) %>
     </div>
   </div>
 
-  <%= item.label :_destroy, class: "flex items-center gap-2 text-sm text-slate-700" do %>
-    <%= item.check_box :_destroy, checked: item.object.marked_for_destruction? %>
-    Remove this item
+  <% unless standalone %>
+    <%= item.label :_destroy, class: "flex items-center gap-2 text-sm text-slate-700" do %>
+      <%= item.check_box :_destroy, checked: item.object.marked_for_destruction? %>
+      Remove this item
+    <% end %>
   <% end %>
 </div>
