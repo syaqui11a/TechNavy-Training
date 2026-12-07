@@ -1,4 +1,9 @@
 <% content_for :title, "Events | Event Manager" %>
+<% content_for :page_messages do %>
+  <div id="page-messages" class="flex min-h-8 flex-col items-end justify-center py-1 text-right [&_p]:my-2">
+    <%= render "layouts/messages" %>
+  </div>
+<% end %>
 
 <section aria-labelledby="events-heading" class="space-y-4">
   <div class="flex flex-wrap items-center justify-between gap-3">
@@ -20,7 +25,9 @@
   <% end %>
 </section>
 
-<%= turbo_frame_tag "dashboard_agenda", class: "mt-8 block" do %>
+<%= yield :page_messages %>
+
+<%= turbo_frame_tag "dashboard_agenda", class: "block" do %>
   <% if turbo_frame_request? %>
     <%= turbo_stream.update "page-messages", partial: "layouts/messages" %>
   <% end %>
